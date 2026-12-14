@@ -2,7 +2,6 @@ import { useEffect, useMemo, useState } from 'react'
 
 type Pet = 'cuervo' | 'gato' | 'capibara'
 type Page = 'home' | 'prepare' | 'focus' | 'routines' | 'progress' | 'settings'
-type Pillar = 'body' | 'mind' | 'space'
 type Routine = { id: string; name: string; minutes: number; items: string[]; kind: 'body' | 'mind' | 'space' | 'custom' }
 type Session = { id: string; startedAt: number; endedAt: number; seconds: number; label: string; kind: string; mood?: string }
 type Timer = { startedAt: number; duration: number; pausedAt: number | null; remainingWhenPaused: number; label: string; kind: string } | null
