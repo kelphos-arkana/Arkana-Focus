@@ -1,0 +1,12 @@
+{
+  "name": "Arkana Focus",
+  "short_name": "Arkana Focus",
+  "description": "Un compañero de enfoque amable, flexible y sin presión.",
+  "lang": "es-MX",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#fff8ed",
+  "theme_color": "#fff8ed",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}
