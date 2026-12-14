@@ -1,0 +1,253 @@
+:root {
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #293344;
+  background: #fff8ed;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-size: 16px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 12% 8%, rgba(255, 215, 154, 0.34), transparent 28rem),
+    #fff8ed;
+}
+
+button {
+  font: inherit;
+}
+
+button:focus-visible {
+  outline: 4px solid #344f88;
+  outline-offset: 3px;
+}
+
+.app-shell {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 32px 18px;
+}
+
+.welcome-card {
+  width: min(100%, 620px);
+  padding: clamp(26px, 5vw, 48px);
+  border: 1px solid #f0e4d2;
+  border-radius: 30px;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 18px 55px rgba(92, 69, 39, 0.09);
+}
+
+.eyebrow {
+  margin: 0 0 14px;
+  color: #8b6845;
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.13em;
+}
+
+h1 {
+  max-width: 520px;
+  margin: 0;
+  color: #293344;
+  font-size: clamp(2rem, 6vw, 3.15rem);
+  line-height: 1.08;
+  letter-spacing: -0.045em;
+}
+
+.intro {
+  margin: 20px 0 34px;
+  color: #596477;
+  font-size: 1.12rem;
+  line-height: 1.65;
+}
+
+h2 {
+  margin: 0 0 8px;
+  font-size: 1.35rem;
+}
+
+.helper-text,
+.quiet-note {
+  color: #697386;
+  line-height: 1.55;
+}
+
+.helper-text {
+  margin: 0 0 18px;
+}
+
+.companion-list {
+  display: grid;
+  gap: 12px;
+  margin: 22px 0 24px;
+}
+
+.companion-option {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  min-height: 94px;
+  padding: 14px 18px;
+  border: 2px solid #eee5d9;
+  border-radius: 20px;
+  background: #fffdf9;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 140ms ease, background 140ms ease, transform 140ms ease;
+}
+
+.companion-option:hover {
+  transform: translateY(-1px);
+  border-color: #c8b69d;
+}
+
+.companion-option.selected {
+  border-color: #547b70;
+  background: #f0f7f2;
+}
+
+.placeholder-shape {
+  display: grid;
+  flex: 0 0 62px;
+  width: 62px;
+  height: 62px;
+  place-items: center;
+  color: white;
+  font-size: 0.7rem;
+  font-weight: 800;
+}
+
+.placeholder-shape.circle {
+  border-radius: 50%;
+  background: #d9534f;
+}
+
+.placeholder-shape.square {
+  border-radius: 12px;
+  background: #397dbb;
+}
+
+.placeholder-shape.triangle {
+  width: 0;
+  height: 0;
+  flex-basis: 62px;
+  border-right: 31px solid transparent;
+  border-bottom: 58px solid #e7b83f;
+  border-left: 31px solid transparent;
+  color: #4b3b17;
+  font-size: 0;
+  position: relative;
+}
+
+.companion-copy {
+  display: grid;
+  gap: 5px;
+  flex: 1;
+}
+
+.companion-copy strong {
+  font-size: 1.08rem;
+}
+
+.companion-copy span {
+  color: #697386;
+  font-size: 0.94rem;
+}
+
+.selection-mark {
+  display: grid;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  border: 2px solid #c8d2cb;
+  border-radius: 50%;
+  color: white;
+  font-weight: 800;
+}
+
+.selected .selection-mark {
+  border-color: #547b70;
+  background: #547b70;
+}
+
+.primary-button {
+  width: 100%;
+  min-height: 58px;
+  padding: 14px 22px;
+  border: 0;
+  border-radius: 18px;
+  background: #477b6b;
+  color: white;
+  font-size: 1.08rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background 140ms ease, transform 140ms ease;
+}
+
+.primary-button:hover:not(:disabled) {
+  transform: translateY(-1px);
+  background: #386858;
+}
+
+.primary-button:disabled {
+  background: #b9c5bf;
+  cursor: not-allowed;
+}
+
+.quiet-note {
+  margin: 18px 0 0;
+  font-size: 0.88rem;
+  text-align: center;
+}
+
+.home-card {
+  text-align: center;
+}
+
+.home-card h1 {
+  margin-inline: auto;
+}
+
+.home-actions {
+  margin-top: 28px;
+}
+
+@media (max-width: 480px) {
+  .app-shell {
+    padding: 16px 12px;
+  }
+
+  .welcome-card {
+    border-radius: 24px;
+  }
+
+  .companion-option {
+    gap: 12px;
+    padding: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
