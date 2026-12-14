@@ -47,6 +47,7 @@ function App() {
   const [showBreak, setShowBreak] = useState(false)
   const [showMood, setShowMood] = useState(false)
   const [editing, setEditing] = useState<Routine | null>(null)
+  const [editorOpen, setEditorOpen] = useState(false)
   const [routineName, setRoutineName] = useState('')
   const [routineItems, setRoutineItems] = useState('')
   const [routineMinutes, setRoutineMinutes] = useState('15')
@@ -80,7 +81,7 @@ function App() {
   }, [timer, now])
 
   useEffect(() => {
-    if (!timer || timer.pausedAt !== null || remaining > 0) return
+    if (!timer || timer.duration === 0 || timer.pausedAt !== null || remaining > 0) return
     const ended: Session = { id: makeId(), startedAt: timer.startedAt, endedAt: now, seconds: timer.duration, label: timer.label, kind: timer.kind }
     setSessions(old => [...old, ended])
     setTimer(null)
@@ -100,7 +101,7 @@ function App() {
 
   const go = (next: Page) => { setPage(next); setNotice(''); setRegisterOpen(false); setShowBreak(false); setShowMood(false) }
   const startTimer = (minutes: number, label: string, kind: string) => {
-    const mins = Math.max(1, Math.min(240, minutes))
+    const mins = minutes === 0 ? 0 : Math.max(1, Math.min(240, minutes))
     setTimer({ startedAt: Date.now(), duration: mins * 60, pausedAt: null, remainingWhenPaused: mins * 60, label, kind })
     setShowBreak(false)
     setNotice('')
@@ -133,10 +134,11 @@ function App() {
     if (!routineName.trim() || items.length === 0) return
     const item: Routine = { id: editing?.id || makeId(), name: routineName.trim(), minutes: Math.max(1, Number(routineMinutes) || 15), items, kind: 'custom' }
     setRoutines(old => editing ? old.map(r => r.id === editing.id ? item : r) : [...old, item])
-    setEditing(null); setRoutineName(''); setRoutineItems(''); setRoutineMinutes('15')
+    setEditing(null); setEditorOpen(false); setRoutineName(''); setRoutineItems(''); setRoutineMinutes('15')
   }
   const openEditor = (routine?: Routine) => {
     setEditing(routine || null)
+    setEditorOpen(true)
     setRoutineName(routine?.name || '')
     setRoutineItems(routine?.items.join('\n') || '')
     setRoutineMinutes(String(routine?.minutes || 15))
@@ -216,7 +218,7 @@ function App() {
         <PageHeading eyebrow="A TU MANERA" title="Mis rutinas" subtitle="Pequeñas listas para actividades que quieras preparar o realizar." onBack={() => go('home')} />
         <button className="btn primary full" onClick={() => openEditor()}>＋ Crear una rutina</button>
         <div className="routine-list">{routines.map(r => <article className="routine-card" key={r.id}><div><strong>{r.name}</strong><small>{r.items.length} pasos · {r.minutes} min sugeridos</small></div><div className="routine-actions"><button className="btn small secondary" onClick={() => openEditor(r)}>Editar</button><button className="btn small primary" onClick={() => chooseRoutine(r)}>Abrir</button></div></article>)}</div>
-        {editing !== null || routineName ? <div className="modal-backdrop"><div className="dialog editor-dialog"><button className="dialog-close" onClick={() => { setEditing(null); setRoutineName('') }}>×</button><h2>{editing ? 'Editar rutina' : 'Crear rutina'}</h2><label className="field-label">Nombre</label><input className="text-input" value={routineName} onChange={e => setRoutineName(e.target.value)} placeholder="Ej. Preparar mi taller" /><label className="field-label">Actividades (una por línea)</label><textarea className="text-area" rows={6} value={routineItems} onChange={e => setRoutineItems(e.target.value)} placeholder={'Preparar materiales\nOrdenar la mesa\nTener agua cerca'} /><label className="field-label">Tiempo sugerido en minutos</label><input className="text-input" type="number" min="1" max="240" value={routineMinutes} onChange={e => setRoutineMinutes(e.target.value)} /><div className="dialog-actions"><button className="btn secondary" onClick={() => { setEditing(null); setRoutineName('') }}>Cancelar</button><button className="btn primary" disabled={!routineName.trim() || !routineItems.trim()} onClick={saveRoutine}>Guardar rutina</button></div></div></div> : null}
+        {editorOpen ? <div className="modal-backdrop"><div className="dialog editor-dialog"><button className="dialog-close" onClick={() => { setEditing(null); setEditorOpen(false); setRoutineName('') }}>×</button><h2>{editing ? 'Editar rutina' : 'Crear rutina'}</h2><label className="field-label">Nombre</label><input className="text-input" value={routineName} onChange={e => setRoutineName(e.target.value)} placeholder="Ej. Preparar mi taller" /><label className="field-label">Actividades (una por línea)</label><textarea className="text-area" rows={6} value={routineItems} onChange={e => setRoutineItems(e.target.value)} placeholder={'Preparar materiales\nOrdenar la mesa\nTener agua cerca'} /><label className="field-label">Tiempo sugerido en minutos</label><input className="text-input" type="number" min="1" max="240" value={routineMinutes} onChange={e => setRoutineMinutes(e.target.value)} /><div className="dialog-actions"><button className="btn secondary" onClick={() => { setEditing(null); setEditorOpen(false); setRoutineName('') }}>Cancelar</button><button className="btn primary" disabled={!routineName.trim() || !routineItems.trim()} onClick={saveRoutine}>Guardar rutina</button></div></div></div> : null}
         <button className="text-button" onClick={() => { setRoutines(defaults); setNotice('Restauramos las rutinas originales.') }}>Restaurar rutinas originales</button>
       </section>}
 
