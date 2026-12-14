@@ -142,15 +142,15 @@ h2 {
 }
 
 .placeholder-shape.triangle {
-  width: 0;
-  height: 0;
   flex-basis: 62px;
-  border-right: 31px solid transparent;
-  border-bottom: 58px solid #e7b83f;
-  border-left: 31px solid transparent;
+  width: 62px;
+  height: 62px;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  background: #e7b83f;
   color: #4b3b17;
-  font-size: 0;
-  position: relative;
+  font-size: 0.62rem;
+  padding-top: 28px;
+  text-align: center;
 }
 
 .companion-copy {
