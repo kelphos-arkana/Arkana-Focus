@@ -94,7 +94,7 @@ h1 { margin: 0; color: #2e4538; font-family: 'Playfair Display', Georgia, serif;
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
 
-.test-speed { margin-top: 20px; display: flex; flex-direction: column; align-items: center; gap: 9px; color: #9a9d91; font-size: 11px; letter-spacing: .04em; }
-.test-speed-options { display: flex; gap: 7px; }
-.test-speed-button { min-width: 42px; min-height: 32px; padding: 0 10px; border: 1px solid #dedfd4; border-radius: 9px; background: #fbfaf6; color: #718071; font: inherit; font-size: 12px; cursor: pointer; }
-.test-speed-button.active { border-color: #78917d; background: #e9eee5; color: #365541; font-weight: 700; }
+.test-speed { margin: 0 0 18px; display: flex; flex-direction: column; align-items: center; gap: 9px; color: #718071; font-size: 13px; font-weight: 600; letter-spacing: .02em; }
+.test-speed-options { display: flex; justify-content: center; gap: 12px; }
+.test-speed-button { min-width: 64px; min-height: 46px; padding: 0 16px; border: 1px solid #cbd4c8; border-radius: 12px; background: #fffefa; color: #365541; font: inherit; font-size: 16px; font-weight: 600; cursor: pointer; box-shadow: 0 4px 12px #334b3710; }
+.test-speed-button.active { border: 2px solid #365b45; background: #e3ebe1; color: #294a37; font-weight: 700; }
