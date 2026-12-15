@@ -108,8 +108,6 @@ export default function App() {
               <path className="glass-cap" d="M35 20 H145 M35 213 H145" />
             </svg>
           </div>
-          <div className="digital-time" aria-label={`Tiempo restante: ${formatTime(secondsLeft)}`}>{formatTime(secondsLeft)}</div>
-          <p className="timer-caption">Un momento a la vez.</p>
           <div className="test-speed" aria-label="Velocidad de prueba">
             <span>Velocidad de prueba</span>
             <div className="test-speed-options">
@@ -126,6 +124,8 @@ export default function App() {
               ))}
             </div>
           </div>
+          <div className="digital-time" aria-label={`Tiempo restante: ${formatTime(secondsLeft)}`}>{formatTime(secondsLeft)}</div>
+          <p className="timer-caption">Un momento a la vez.</p>
           <button className="text-button" onClick={returnHome}>Terminar sesión</button>
         </section>
       )}
