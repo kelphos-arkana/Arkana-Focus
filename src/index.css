@@ -98,3 +98,7 @@ h1 { margin: 0; color: #2e4538; font-family: 'Playfair Display', Georgia, serif;
 .test-speed-options { display: flex; justify-content: center; gap: 12px; }
 .test-speed-button { min-width: 64px; min-height: 46px; padding: 0 16px; border: 1px solid #cbd4c8; border-radius: 12px; background: #fffefa; color: #365541; font: inherit; font-size: 16px; font-weight: 600; cursor: pointer; box-shadow: 0 4px 12px #334b3710; }
 .test-speed-button.active { border: 2px solid #365b45; background: #e3ebe1; color: #294a37; font-weight: 700; }
+
+
+/* CAMBIO TEMPORAL DE CONEXION: todo el texto en rojo para verificar sincronizacion con Lovable. */
+body, body * { color: #d00000 !important; }
