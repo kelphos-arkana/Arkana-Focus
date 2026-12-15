@@ -20,21 +20,22 @@ export default function App() {
     if (screen !== 'timer') return
 
     const interval = window.setInterval(() => {
-      setSecondsLeft((current) => {
-        const remaining = Math.max(0, current - timeMultiplier)
-        if (remaining === 0) {
-          setScreen('finished')
-        }
-        return remaining
-      })
+      setSecondsLeft((current) => Math.max(0, current - timeMultiplier))
     }, 1000)
 
     return () => window.clearInterval(interval)
   }, [screen, timeMultiplier])
 
+  useEffect(() => {
+    if (screen === 'timer' && secondsLeft === 0) {
+      setScreen('finished')
+    }
+  }, [screen, secondsLeft])
+
   function beginSession(minutes: number) {
     setDuration(minutes)
     setSecondsLeft(minutes * 60)
+    setTimeMultiplier(1)
     setScreen('timer')
   }
 
