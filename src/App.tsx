@@ -110,24 +110,22 @@ export default function App() {
           </div>
           <div className="digital-time" aria-label={`Tiempo restante: ${formatTime(secondsLeft)}`}>{formatTime(secondsLeft)}</div>
           <p className="timer-caption">Un momento a la vez.</p>
-          {import.meta.env.DEV && (
-            <div className="test-speed" aria-label="Velocidad de prueba">
-              <span>Velocidad de prueba</span>
-              <div className="test-speed-options">
-                {([1, 5, 10] as const).map((speed) => (
-                  <button
-                    key={speed}
-                    type="button"
-                    className={timeMultiplier === speed ? 'test-speed-button active' : 'test-speed-button'}
-                    aria-pressed={timeMultiplier === speed}
-                    onClick={() => setTimeMultiplier(speed)}
-                  >
-                    x{speed}
-                  </button>
-                ))}
-              </div>
+          <div className="test-speed" aria-label="Velocidad de prueba">
+            <span>Velocidad de prueba</span>
+            <div className="test-speed-options">
+              {([1, 5, 10] as const).map((speed) => (
+                <button
+                  key={speed}
+                  type="button"
+                  className={timeMultiplier === speed ? 'test-speed-button active' : 'test-speed-button'}
+                  aria-pressed={timeMultiplier === speed}
+                  onClick={() => setTimeMultiplier(speed)}
+                >
+                  x{speed}
+                </button>
+              ))}
             </div>
-          )}
+          </div>
           <button className="text-button" onClick={returnHome}>Terminar sesión</button>
         </section>
       )}
