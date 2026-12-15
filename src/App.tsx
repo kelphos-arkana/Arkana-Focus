@@ -14,34 +14,31 @@ export default function App() {
   const [screen, setScreen] = useState<Screen>('home')
   const [duration, setDuration] = useState(5)
   const [secondsLeft, setSecondsLeft] = useState(5 * 60)
-  const [deadline, setDeadline] = useState<number | null>(null)
+  const [timeMultiplier, setTimeMultiplier] = useState<1 | 5 | 10>(1)
 
   useEffect(() => {
-    if (screen !== 'timer' || deadline === null) return
+    if (screen !== 'timer') return
 
-    const update = () => {
-      const remaining = Math.max(0, Math.ceil((deadline - Date.now()) / 1000))
-      setSecondsLeft(remaining)
-      if (remaining === 0) {
-        setScreen('finished')
-        setDeadline(null)
-      }
-    }
+    const interval = window.setInterval(() => {
+      setSecondsLeft((current) => {
+        const remaining = Math.max(0, current - timeMultiplier)
+        if (remaining === 0) {
+          setScreen('finished')
+        }
+        return remaining
+      })
+    }, 1000)
 
-    update()
-    const interval = window.setInterval(update, 250)
     return () => window.clearInterval(interval)
-  }, [screen, deadline])
+  }, [screen, timeMultiplier])
 
   function beginSession(minutes: number) {
     setDuration(minutes)
     setSecondsLeft(minutes * 60)
-    setDeadline(Date.now() + minutes * 60 * 1000)
     setScreen('timer')
   }
 
   function returnHome() {
-    setDeadline(null)
     setScreen('home')
   }
 
@@ -112,6 +109,24 @@ export default function App() {
           </div>
           <div className="digital-time" aria-label={`Tiempo restante: ${formatTime(secondsLeft)}`}>{formatTime(secondsLeft)}</div>
           <p className="timer-caption">Un momento a la vez.</p>
+          {import.meta.env.DEV && (
+            <div className="test-speed" aria-label="Velocidad de prueba">
+              <span>Velocidad de prueba</span>
+              <div className="test-speed-options">
+                {([1, 5, 10] as const).map((speed) => (
+                  <button
+                    key={speed}
+                    type="button"
+                    className={timeMultiplier === speed ? 'test-speed-button active' : 'test-speed-button'}
+                    aria-pressed={timeMultiplier === speed}
+                    onClick={() => setTimeMultiplier(speed)}
+                  >
+                    x{speed}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
           <button className="text-button" onClick={returnHome}>Terminar sesión</button>
         </section>
       )}
